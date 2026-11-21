@@ -1,5 +1,10 @@
 # TruckFlow
 
+## Repository for Code Explorers
+
+TruckFlow is a finance program that is designed to help trucking businesses
+audit their financials.
+
 ## Open and run
 1. Extract the project ZIP.
 2. In IntelliJ, choose **File > Open** and select the folder containing this `pom.xml`.
