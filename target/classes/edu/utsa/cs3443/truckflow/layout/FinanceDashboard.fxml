@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="root" prefHeight="914.0" prefWidth="1600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.truckflow.FinanceDashboardController">
+   <top>
+      <HBox fx:id="topBar" alignment="CENTER_LEFT" spacing="14.0">
+         <padding>
+            <Insets bottom="8.0" left="24.0" right="24.0" top="8.0" />
+         </padding>
+         <children>
+            <ImageView fitHeight="56.0" fitWidth="104.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/StartScreen.jpg" />
+               </image>
+            </ImageView>
+            <VBox spacing="2.0">
+               <children>
+                  <Label text="TruckFlow Finance Dashboard">
+                     <font>
+                        <Font name="System Bold" size="24.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="subtitle" />
+               </children>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label text="Period:" />
+            <ComboBox fx:id="periodBox" onAction="#onPeriodChanged" prefWidth="160.0" />
+            <Button mnemonicParsing="false" onAction="#onLogout" text="Log out" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <ScrollPane fitToWidth="true">
+         <content>
+            <VBox spacing="14.0">
+               <padding>
+                  <Insets bottom="16.0" left="24.0" right="24.0" top="14.0" />
+               </padding>
+               <children>
+                  <!-- Gross Revenue - Expenses - Fuel = Net Revenue -->
+                  <HBox alignment="CENTER" spacing="10.0">
+                     <children>
+                        <VBox fx:id="grossCard" onMouseClicked="#onGrossClick" prefWidth="300.0" spacing="4.0" HBox.hgrow="ALWAYS">
+                           <padding>
+                              <Insets bottom="12.0" left="16.0" right="16.0" top="12.0" />
+                           </padding>
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <ImageView fitHeight="46.0" fitWidth="46.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../images/RevenueDb.jpg" />
+                                       </image>
+                                    </ImageView>
+                                    <VBox>
+                                       <children>
+                                          <Label text="GROSS REVENUE" />
+                                          <Label fx:id="grossValue">
+                                             <font>
+                                                <Font name="System Bold" size="26.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                              <Label fx:id="grossSub" />
+                              <Label text="Click to see revenue records" />
+                           </children>
+                        </VBox>
+                        <Label text="-">
+                           <font>
+                              <Font name="System Bold" size="28.0" />
+                           </font>
+                        </Label>
+                        <VBox fx:id="expenseCard" onMouseClicked="#onExpenseClick" prefWidth="300.0" spacing="4.0" HBox.hgrow="ALWAYS">
+                           <padding>
+                              <Insets bottom="12.0" left="16.0" right="16.0" top="12.0" />
+                           </padding>
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <ImageView fitHeight="46.0" fitWidth="46.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../images/ExpenseDashb.png" />
+                                       </image>
+                                    </ImageView>
+                                    <VBox>
+                                       <children>
+                                          <Label text="EXPENSES" />
+                                          <Label fx:id="expenseValue">
+                                             <font>
+                                                <Font name="System Bold" size="26.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                              <Label fx:id="expenseSub" />
+                              <Label text="Click to see expense records" />
+                           </children>
+                        </VBox>
+                        <Label text="-">
+                           <font>
+                              <Font name="System Bold" size="28.0" />
+                           </font>
+                        </Label>
+                        <VBox fx:id="fuelCard" onMouseClicked="#onFuelClick" prefWidth="300.0" spacing="4.0" HBox.hgrow="ALWAYS">
+                           <padding>
+                              <Insets bottom="12.0" left="16.0" right="16.0" top="12.0" />
+                           </padding>
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <ImageView fitHeight="46.0" fitWidth="46.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../images/AddFuelScreen.jpg" />
+                                       </image>
+                                    </ImageView>
+                                    <VBox>
+                                       <children>
+                                          <Label text="FUEL" />
+                                          <Label fx:id="fuelValue">
+                                             <font>
+                                                <Font name="System Bold" size="26.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                              <Label fx:id="fuelSub" />
+                              <Label text="Click to see fuel purchases" />
+                           </children>
+                        </VBox>
+                        <Label text="=">
+                           <font>
+                              <Font name="System Bold" size="28.0" />
+                           </font>
+                        </Label>
+                        <VBox fx:id="netCard" onMouseClicked="#onNetClick" prefWidth="300.0" spacing="4.0" HBox.hgrow="ALWAYS">
+                           <padding>
+                              <Insets bottom="12.0" left="16.0" right="16.0" top="12.0" />
+                           </padding>
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <ImageView fitHeight="46.0" fitWidth="46.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../images/MaintenceDB.jpg" />
+                                       </image>
+                                    </ImageView>
+                                    <VBox>
+                                       <children>
+                                          <Label text="NET REVENUE" />
+                                          <Label fx:id="netValue">
+                                             <font>
+                                                <Font name="System Bold" size="26.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                              <Label fx:id="netSub" />
+                              <Label text="Gross - Expenses - Fuel" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <!-- charts -->
+                  <HBox prefHeight="270.0" spacing="16.0">
+                     <children>
+                        <VBox fx:id="barPanel" prefWidth="800.0" spacing="4.0" HBox.hgrow="ALWAYS">
+                           <padding>
+                              <Insets bottom="10.0" left="14.0" right="14.0" top="10.0" />
+                           </padding>
+                           <children>
+                              <Label text="Revenue vs. spending by month">
+                                 <font>
+                                    <Font name="System Bold" size="15.0" />
+                                 </font>
+                              </Label>
+                              <BarChart fx:id="barChart" animated="false" legendVisible="false" minHeight="190.0" VBox.vgrow="ALWAYS">
+                                 <xAxis>
+                                    <CategoryAxis side="BOTTOM" />
+                                 </xAxis>
+                                 <yAxis>
+                                    <NumberAxis side="LEFT" />
+                                 </yAxis>
+                              </BarChart>
+                              <HBox fx:id="barLegend" alignment="CENTER" spacing="18.0" />
+                           </children>
+                        </VBox>
+                        <VBox fx:id="netPanel" prefWidth="700.0" spacing="4.0" HBox.hgrow="ALWAYS">
+                           <padding>
+                              <Insets bottom="10.0" left="14.0" right="14.0" top="10.0" />
+                           </padding>
+                           <children>
+                              <Label text="Net revenue by month (green = profit, red = loss)">
+                                 <font>
+                                    <Font name="System Bold" size="15.0" />
+                                 </font>
+                              </Label>
+                              <BarChart fx:id="netChart" animated="false" legendVisible="false" minHeight="190.0" VBox.vgrow="ALWAYS">
+                                 <xAxis>
+                                    <CategoryAxis side="BOTTOM" />
+                                 </xAxis>
+                                 <yAxis>
+                                    <NumberAxis side="LEFT" />
+                                 </yAxis>
+                              </BarChart>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <!-- tables -->
+                  <HBox minHeight="400.0" prefHeight="400.0" spacing="16.0">
+                     <children>
+                        <VBox fx:id="summaryPanel" prefWidth="620.0" spacing="6.0" HBox.hgrow="ALWAYS">
+                           <padding>
+                              <Insets bottom="10.0" left="14.0" right="14.0" top="10.0" />
+                           </padding>
+                           <children>
+                              <Label text="Net revenue by month">
+                                 <font>
+                                    <Font name="System Bold" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label text="Click a Gross, Expenses or Fuel amount to open the records behind it." />
+                              <TableView fx:id="summaryTable" VBox.vgrow="ALWAYS" />
+                           </children>
+                        </VBox>
+                        <VBox fx:id="detailPanel" prefWidth="820.0" spacing="6.0" HBox.hgrow="ALWAYS">
+                           <padding>
+                              <Insets bottom="10.0" left="14.0" right="14.0" top="10.0" />
+                           </padding>
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                 <children>
+                                    <Label text="Details">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                    <Label fx:id="filterLabel" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Button fx:id="clearFilterButton" mnemonicParsing="false" onAction="#onClearFilter" text="Show all months" />
+                                 </children>
+                              </HBox>
+                              <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+                                 <tabs>
+                                    <Tab text="Revenue">
+                                       <graphic>
+                                          <ImageView fitHeight="22.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/RevenueDb.jpg" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                       <content>
+                                          <VBox spacing="8.0">
+                                             <padding>
+                                                <Insets top="8.0" />
+                                             </padding>
+                                             <children>
+                                                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                                   <children>
+                                                      <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                                                         <image>
+                                                            <Image url="@../images/SreachScreen.jpg" />
+                                                         </image>
+                                                      </ImageView>
+                                                      <TextField fx:id="revenueSearch" prefWidth="220.0" promptText="Search revenue..." />
+                                                      <Region HBox.hgrow="ALWAYS" />
+                                                      <Button mnemonicParsing="false" onAction="#onTogglePaid" text="Mark paid / unpaid" />
+                                                      <Button mnemonicParsing="false" onAction="#onEditRevenue" text="Edit">
+                                                         <graphic>
+                                                            <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                                                               <image>
+                                                                  <Image url="@../images/editScreen.png" />
+                                                               </image>
+                                                            </ImageView>
+                                                         </graphic>
+                                                      </Button>
+                                                      <Button mnemonicParsing="false" onAction="#onDeleteRevenue" text="Delete">
+                                                         <graphic>
+                                                            <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                                                               <image>
+                                                                  <Image url="@../images/deleteIcon.png" />
+                                                               </image>
+                                                            </ImageView>
+                                                         </graphic>
+                                                      </Button>
+                                                      <Button mnemonicParsing="false" onAction="#onAddRevenue" text="Add">
+                                                         <graphic>
+                                                            <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                                                               <image>
+                                                                  <Image url="@../images/AddScreens.png" />
+                                                               </image>
+                                                            </ImageView>
+                                                         </graphic>
+                                                      </Button>
+                                                   </children>
+                                                </HBox>
+                                                <TableView fx:id="revenueTable" VBox.vgrow="ALWAYS" />
+                                                <Label fx:id="revenueFooter" />
+                                             </children>
+                                          </VBox>
+                                       </content>
+                                    </Tab>
+                                    <Tab text="Expenses">
+                                       <graphic>
+                                          <ImageView fitHeight="22.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/ExpenseDashb.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                       <content>
+                                          <VBox spacing="8.0">
+                                             <padding>
+                                                <Insets top="8.0" />
+                                             </padding>
+                                             <children>
+                                                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                                   <children>
+                                                      <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                                                         <image>
+                                                            <Image url="@../images/SreachScreen.jpg" />
+                                                         </image>
+                                                      </ImageView>
+                                                      <TextField fx:id="expenseSearch" prefWidth="220.0" promptText="Search expenses..." />
+                                                      <Region HBox.hgrow="ALWAYS" />
+                                                      <Button mnemonicParsing="false" onAction="#onEditExpense" text="Edit">
+                                                         <graphic>
+                                                            <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                                                               <image>
+                                                                  <Image url="@../images/editScreen.png" />
+                                                               </image>
+                                                            </ImageView>
+                                                         </graphic>
+                                                      </Button>
+                                                      <Button mnemonicParsing="false" onAction="#onDeleteExpense" text="Delete">
+                                                         <graphic>
+                                                            <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                                                               <image>
+                                                                  <Image url="@../images/deleteIcon.png" />
+                                                               </image>
+                                                            </ImageView>
+                                                         </graphic>
+                                                      </Button>
+                                                      <Button mnemonicParsing="false" onAction="#onAddExpense" text="Add">
+                                                         <graphic>
+                                                            <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                                                               <image>
+                                                                  <Image url="@../images/AddScreens.png" />
+                                                               </image>
+                                                            </ImageView>
+                                                         </graphic>
+                                                      </Button>
+                                                   </children>
+                                                </HBox>
+                                                <TableView fx:id="expenseTable" VBox.vgrow="ALWAYS" />
+                                                <Label fx:id="expenseFooter" />
+                                             </children>
+                                          </VBox>
+                                       </content>
+                                    </Tab>
+                                    <Tab text="Fuel">
+                                       <graphic>
+                                          <ImageView fitHeight="22.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/FuelDB.jpg" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                       <content>
+                                          <VBox spacing="8.0">
+                                             <padding>
+                                                <Insets top="8.0" />
+                                             </padding>
+                                             <children>
+                                                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                                   <children>
+                                                      <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                                                         <image>
+                                                            <Image url="@../images/SreachScreen.jpg" />
+                                                         </image>
+                                                      </ImageView>
+                                                      <TextField fx:id="fuelSearch" prefWidth="220.0" promptText="Search fuel..." />
+                                                      <Region HBox.hgrow="ALWAYS" />
+                                                      <Button mnemonicParsing="false" onAction="#onEditFuel" text="Edit">
+                                                         <graphic>
+                                                            <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                                                               <image>
+                                                                  <Image url="@../images/editScreen.png" />
+                                                               </image>
+                                                            </ImageView>
+                                                         </graphic>
+                                                      </Button>
+                                                      <Button mnemonicParsing="false" onAction="#onDeleteFuel" text="Delete">
+                                                         <graphic>
+                                                            <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                                                               <image>
+                                                                  <Image url="@../images/deleteIcon.png" />
+                                                               </image>
+                                                            </ImageView>
+                                                         </graphic>
+                                                      </Button>
+                                                      <Button mnemonicParsing="false" onAction="#onAddFuel" text="Add">
+                                                         <graphic>
+                                                            <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                                                               <image>
+                                                                  <Image url="@../images/AddScreens.png" />
+                                                               </image>
+                                                            </ImageView>
+                                                         </graphic>
+                                                      </Button>
+                                                   </children>
+                                                </HBox>
+                                                <TableView fx:id="fuelTable" VBox.vgrow="ALWAYS" />
+                                                <Label fx:id="fuelFooter" />
+                                             </children>
+                                          </VBox>
+                                       </content>
+                                    </Tab>
+                                 </tabs>
+                              </TabPane>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+   <bottom>
+      <HBox fx:id="statusBar" alignment="CENTER_LEFT" spacing="10.0">
+         <padding>
+            <Insets bottom="6.0" left="24.0" right="24.0" top="6.0" />
+         </padding>
+         <children>
+            <Label fx:id="statusLabel" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="dataPathLabel" />
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>

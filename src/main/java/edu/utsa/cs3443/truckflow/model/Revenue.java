@@ -83,6 +83,16 @@ public class Revenue {
         Price_per_mile = price_per_mile;
     }
 
+    /**
+     * Sets the ID the next new Revenue record will receive. The data manager
+     * resets this each time the file is loaded so IDs match the file order.
+     *
+     * @param nextID the next ID
+     */
+    public static void setNextID(int nextID) {
+        Revenue.nextID = nextID;
+    }
+
     @Override
     public String toString() {
         return date + "," + Broker_name + "," +

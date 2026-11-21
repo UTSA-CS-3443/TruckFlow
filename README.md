@@ -1,2 +1,11 @@
 # TruckFlow
-Project Repo for Code Explorers
+
+## Open and run
+1. Extract the project ZIP.
+2. In IntelliJ, choose **File > Open** and select the folder containing this `pom.xml`.
+3. Set **Project SDK** to JDK 17.
+4. Allow IntelliJ to import/sync the Maven project.
+5. Open the Maven tool window, then run **Plugins > javafx > javafx:run**.
+
+You can also run `mvn clean javafx:run` in a terminal opened in this folder.
+

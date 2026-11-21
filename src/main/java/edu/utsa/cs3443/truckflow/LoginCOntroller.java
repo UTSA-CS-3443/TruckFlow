@@ -2,8 +2,6 @@ package edu.utsa.cs3443.truckflow;
 
 import edu.utsa.cs3443.truckflow.model.User;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
@@ -22,10 +20,6 @@ public class LoginCOntroller {
     @FXML
     private TextField passwordText;
 
-    @FXML
-    private Button Expenses;
-    @FXML
-    private Button Revenue;
     @FXML
     private Button login;
 @FXML
@@ -60,39 +54,7 @@ private Label loginIndicatorLabel;
     }
 
     private void start() throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(
-                TruckFlow.class.getResource("/edu/utsa/cs3443/truckflow/layout/MainMenuScreen.fxml"));
-
-        Scene scene = new Scene(fxmlLoader.load(), 1600, 914);
-
         Stage stage = (Stage) login.getScene().getWindow();
-        stage.setScene(scene);
-        stage.setTitle("Expense Dashboard");
+        FinanceDashboardController.show(stage);
     }
-
-    public void onExpenseButtonClick()throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(
-                TruckFlow.class.getResource("/edu/utsa/cs3443/truckflow/layout/expenseDashboard.fxml"));
-
-        Scene scene = new Scene(fxmlLoader.load(), 1600, 914);
-
-        Stage stage = (Stage) Expenses.getScene().getWindow();
-        stage.setScene(scene);
-        stage.setTitle("Expense Dashboard");
-
-    }
-
-
-    public void onRevenueButton()throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(
-                TruckFlow.class.getResource("/edu/utsa/cs3443/truckflow/layout/RevenueDashboard.fxml"));
-
-        Scene scene = new Scene(fxmlLoader.load(), 1600, 914);
-
-        Stage stage = (Stage) Revenue.getScene().getWindow();
-        stage.setScene(scene);
-        stage.setTitle("Expense Dashboard");
-
-    }
-
 }

@@ -15,11 +15,13 @@ public class dataManager {
     private ArrayList<Expense> expense = new ArrayList<>();
     private ArrayList<Revenue> revenue = new ArrayList<>();
     private ArrayList<Fuel> fuel = new ArrayList<>();
+    private int skippedFuelRows = 0;
 
     // defauly constructor
     public dataManager() {
         this.expense = new ArrayList<Expense>();
         this.revenue = new ArrayList<Revenue>();
+        this.fuel = new ArrayList<Fuel>();
     }
     // getters and setters
     public ArrayList<Expense> getExpense() {
@@ -59,6 +61,7 @@ public class dataManager {
             scan.nextLine(); // Skip header
         }
         int expenseid =0;
+        Expense.setNextID(1);
         while (scan.hasNextLine()) {
             String line = scan.nextLine();
             String[] expenseData = line.split(",", -1);
@@ -84,6 +87,7 @@ public class dataManager {
         }
 
         scan.close();
+        Expense.setNextID(expenseid + 1);
     }
 
     public  void loadRevenue() throws IOException {
@@ -93,6 +97,7 @@ public class dataManager {
         // 1. make a file reader
         // 2. adds an expense object to array and then throws an error exception
         revenue.clear(); // clear the expense arraylist everytime it is called to prevent duplicates in the view table
+        Revenue.setNextID(1);
         File file = new File("Data/Revenue.csv");
         Scanner scan = new Scanner(file);
         if (scan.hasNextLine()) {
@@ -122,6 +127,63 @@ public class dataManager {
         }
 
         scan.close();
+    }
+
+    /** Loads fuel purchases from Data/Fuel.csv. Invalid rows are skipped. */
+    public void loadFuel() throws IOException {
+        fuel.clear();
+        skippedFuelRows = 0;
+        File file = new File("Data/Fuel.csv");
+        if (!file.exists()) {
+            throw new IOException("Data/Fuel.csv was not found.");
+        }
+        try (Scanner scan = new Scanner(file)) {
+            if (scan.hasNextLine()) scan.nextLine(); // Skip CSV header.
+            int nextId = 1;
+            while (scan.hasNextLine()) {
+                String line = scan.nextLine().trim();
+                if (line.isEmpty()) continue;
+                String[] fields = line.split(",", -1);
+                if (fields.length < 5) {
+                    skippedFuelRows++;
+                    continue;
+                }
+                try {
+                    Fuel record = new Fuel(
+                            LocalDate.parse(fields[0].trim()),
+                            Double.parseDouble(fields[1].trim()),
+                            fields[2].trim(),
+                            Double.parseDouble(fields[3].trim()),
+                            Double.parseDouble(fields[4].trim()));
+                    record.setFuelId(nextId++);
+                    fuel.add(record);
+                } catch (RuntimeException ex) {
+                    skippedFuelRows++;
+                }
+            }
+            Fuel.setNextID(nextId);
+        }
+    }
+
+    /** Returns the number of malformed fuel rows skipped by the last load. */
+    public int getSkippedFuelRows() {
+        return skippedFuelRows;
+    }
+
+    /** Saves all current fuel records to Data/Fuel.csv. */
+    public void saveFuelData() throws IOException {
+        File file = new File("Data/Fuel.csv");
+        File parent = file.getParentFile();
+        if (parent != null && !parent.exists() && !parent.mkdirs()) {
+            throw new IOException("Could not create the Data folder.");
+        }
+        try (FileWriter out = new FileWriter(file)) {
+            out.write("Date,PricePerGallon,FuelStationName,TotalGallons,TotalCost\n");
+            for (Fuel record : fuel) {
+                out.write(record.toString());
+                out.write("\n");
+            }
+        }
     }
 
     public void saveDataToFile() throws IOException {
