@@ -91,8 +91,7 @@ import java.util.function.ToDoubleFunction;
  * clicked to open the records behind them, and a Revenue / Expenses / Fuel
  * tabbed panel with search, add, edit and delete.
  * <p>
- * All colors are set here in Java (no style sheet). The arithmetic lives in
- * {@link FinanceSummary}; saving and loading still go through the existing
+ * The arithmetic lives in {@link FinanceSummary}; saving and loading still go through the existing
  * managers and {@link dataManager}.
  */
 public class FinanceDashboardController {
@@ -246,7 +245,7 @@ public class FinanceDashboardController {
     }
 
     // =====================================================================
-    //  Small look-and-feel helpers (plain JavaFX, no CSS)
+    //  Small look-and-feel helpers (JavaFX minor things)
     // =====================================================================
 
     private static Background fill(Color color, double radius) {

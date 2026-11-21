@@ -19,7 +19,6 @@ import java.util.TreeMap;
  * Fuel is kept separate from the other expenses so the dashboard can show it
  * on its own, but it is always counted as part of the total money spent.
  * <p>
- * This class contains no JavaFX code, so it can be tested on its own.
  */
 public class FinanceSummary {
 
