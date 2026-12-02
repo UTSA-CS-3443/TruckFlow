@@ -7,6 +7,7 @@ import java.util.Locale;
 /**
  * Manages the list of revenue records and produces profit/loss numbers.
  * Expenses can be supplied so that the net profit and the report include them.
+ * @Author: Daniel Barboza and Elijah Jones
  */
 public class RevenueManager implements ProfitLossReport {
 
@@ -86,7 +87,12 @@ public class RevenueManager implements ProfitLossReport {
     public void saveChanges() throws IOException {
         dataManager.saveRevenueData();
     }
-
+    /**
+     * Calculates the total revenue by adding the payment amounts
+     * from all revenue records.
+     *
+     * @return total revenue generated
+     */
     @Override
     public double CalculateTotalRevenue() {
         double totalRevenue = 0;
@@ -95,7 +101,12 @@ public class RevenueManager implements ProfitLossReport {
         }
         return totalRevenue;
     }
-
+    /**
+     * Calculates the total expenses by adding all recorded expenses
+     * and fuel costs.
+     *
+     * @return combined total of expenses and fuel costs
+     */
     @Override
     public double calculateTotalExpenses() {
         double totalExpenses = 0;
@@ -107,12 +118,22 @@ public class RevenueManager implements ProfitLossReport {
         }
         return totalExpenses;
     }
-
+    /**
+     * Calculates net profit by subtracting total expenses
+     * and fuel costs from total revenue.
+     *
+     * @return net profit amount
+     */
     @Override
     public double calculateNetProfit() {
         return CalculateTotalRevenue() - calculateTotalExpenses();
     }
-
+    /**
+     * Generates a formatted profit and loss report displaying
+     * gross revenue, combined expenses and fuel costs, and net profit.
+     *
+     * @return formatted profit and loss report
+     */
     @Override
     public String generateProfitLossReport() {
         return String.format(Locale.US,

@@ -9,7 +9,14 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Scanner;
-
+/**
+ * Manages the application's financial data, including expenses,
+ * revenue, and fuel records.
+ * Provides methods to load records from CSV files, store them
+ * in ArrayLists, and save updated information back to the files.
+ *
+ * @author Daniel Barboza and Elijah Jones
+ */
 public class dataManager {
     // attribute an arrayList
     private ArrayList<Expense> expense = new ArrayList<>();
@@ -17,37 +24,68 @@ public class dataManager {
     private ArrayList<Fuel> fuel = new ArrayList<>();
     private int skippedFuelRows = 0;
 
+    /**
+     * Constructs a dataManager with empty lists for expenses,
+     * revenue, and fuel records.
+     */
     // defauly constructor
     public dataManager() {
         this.expense = new ArrayList<Expense>();
         this.revenue = new ArrayList<Revenue>();
         this.fuel = new ArrayList<Fuel>();
     }
+    /**
+     * Returns the list of expense records.
+     *
+     * @return ArrayList containing expense records
+     */
     // getters and setters
     public ArrayList<Expense> getExpense() {
         return expense;
     }
-
+    /**
+     * Replaces the current expense list.
+     *
+     * @param expense new list of expense records
+     */
     public void setExpense(ArrayList<Expense> expense) {
         this.expense = expense;
     }
 
 
-    // the constructor as defualt
-
-
+    /**
+     * Returns the list of revenue records.
+     *
+     * @return ArrayList containing revenue records
+     */
     // generate getters and setters for the arraylist
     public ArrayList<Revenue> getRevenue() {
         return revenue;
     }
+    /**
+     * Replaces the current revenue list.
+     *
+     * @param revenue new list of revenue records
+     */
     public void setRevenue(ArrayList<Revenue> revenue) {
         this.revenue = revenue;
     }
-
+    /**
+     * Returns the list of fuel records.
+     *
+     * @return ArrayList containing fuel records
+     */
     public ArrayList<Fuel> getFuel() {
         return fuel;
     }
-
+    /**
+     * Loads expense records from Data/Expenses.csv.
+     * Reads the CSV file, skips the header and invalid rows,
+     * creates Expense objects, and adds them to the expense list.
+     * Resets expense IDs based on the loaded records.
+     *
+     * @throws IOException if the expense file cannot be accessed
+     */
     public  void loadExpenses() throws IOException {
 
         // // reads data from text files and adds a new expense object for each aid ship found in the file must throw a expection related to I/o
@@ -89,7 +127,14 @@ public class dataManager {
         scan.close();
         Expense.setNextID(expenseid + 1);
     }
-
+    /**
+     * Loads revenue records from Data/Revenue.csv.
+     * Reads the CSV file, skips the header and invalid rows,
+     * creates Revenue objects, and adds them to the revenue list.
+     * Resets the revenue ID counter before loading records.
+     *
+     * @throws IOException if the revenue file cannot be accessed
+     */
     public  void loadRevenue() throws IOException {
 
         // // reads data from text files and adds a new expense object for each aid ship found in the file must throw a expection related to I/o
@@ -128,7 +173,14 @@ public class dataManager {
 
         scan.close();
     }
-
+    /**
+     * Loads fuel purchase records from Data/Fuel.csv.
+     * Skips the CSV header and malformed records while keeping
+     * track of the number of skipped rows.
+     * Assigns IDs to successfully loaded fuel records.
+     *
+     * @throws IOException if the fuel file cannot be found or accessed
+     */
     /** Loads fuel purchases from Data/Fuel.csv. Invalid rows are skipped. */
     public void loadFuel() throws IOException {
         fuel.clear();
@@ -164,12 +216,24 @@ public class dataManager {
             Fuel.setNextID(nextId);
         }
     }
-
+    /**
+     * Returns the number of malformed fuel records skipped
+     * during the most recent fuel data loading operation.
+     *
+     * @return number of skipped fuel rows
+     */
     /** Returns the number of malformed fuel rows skipped by the last load. */
     public int getSkippedFuelRows() {
         return skippedFuelRows;
     }
-
+    /**
+     * Saves all current fuel records to Data/Fuel.csv.
+     * Creates the Data directory if it does not already exist,
+     * writes the CSV header, and saves each fuel record.
+     *
+     * @throws IOException if the directory or fuel file
+     *                     cannot be created or written
+     */
     /** Saves all current fuel records to Data/Fuel.csv. */
     public void saveFuelData() throws IOException {
         File file = new File("Data/Fuel.csv");
@@ -186,6 +250,15 @@ public class dataManager {
         }
     }
 
+
+    /**
+     * Saves all current expense records to Data/Expenses.csv.
+     * Writes the CSV header followed by each expense record
+     * currently stored in the expense list.
+     *
+     * @throws IOException if an error occurs while writing
+     *                     the expense data file
+     */
     public void saveDataToFile() throws IOException {
         // first make method retreive aidship object information by looping through the array
         // create instance of fileWriter
@@ -199,7 +272,14 @@ public class dataManager {
         out.close();
     }
 
-
+    /**
+     * Saves all current revenue records to Data/Revenue.csv.
+     * Writes the CSV header followed by each revenue record
+     * currently stored in the revenue list.
+     *
+     * @throws IOException if an error occurs while writing
+     *                     the revenue data file
+     */
     public void saveRevenueData() throws IOException {
         // first make method retreive aidship object information by looping through the array
         // create instance of fileWriter
