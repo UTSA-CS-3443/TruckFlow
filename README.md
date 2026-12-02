@@ -3,7 +3,7 @@
 ## Repository for Code Explorers
 
 TruckFlow is a finance program that is designed to help trucking businesses
-audit their financials.
+audit their financials. It helps calculate net profit through a calculation of Gross Profit - Expenses.
 
 ## Contributors: 
 
@@ -20,7 +20,8 @@ Daniel Barboza
 You can also run `mvn clean javafx:run` in a terminal opened in this folder.
 
 ## Login Info: 
-All related login info is in the users.csv file. There is a testing login:
+All related login info is in the users.csv file. 
+There is a testing login:
 Username: User1
 Password: 3456
 
