@@ -7,7 +7,7 @@ audit their financials.
 
 ## Contributors: 
 
-Elijah Jones
+Elijah Jones,
 Daniel Barboza
 
 ## Open and run
