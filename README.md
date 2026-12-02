@@ -9,6 +9,7 @@ audit their financials. It helps calculate net profit through a calculation of G
 
 Elijah Jones,
 Daniel Barboza
+Tyler Johnson
 
 ## Open and run
 1. Extract the project ZIP.
