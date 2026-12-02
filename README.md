@@ -8,7 +8,7 @@ audit their financials. It helps calculate net profit through a calculation of G
 ## Contributors: 
 
 Elijah Jones,
-Daniel Barboza
+Daniel Barboza,
 Tyler Johnson
 
 ## Open and run
