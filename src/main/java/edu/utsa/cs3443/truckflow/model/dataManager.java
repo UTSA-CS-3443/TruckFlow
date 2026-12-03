@@ -15,7 +15,7 @@ import java.util.Scanner;
  * Provides methods to load records from CSV files, store them
  * in ArrayLists, and save updated information back to the files.
  *
- * @author Daniel Barboza and Elijah Jones
+ * @author Daniel Barboza, Tyler Johnson and Elijah Jones
  */
 public class dataManager {
     // attribute an arrayList
